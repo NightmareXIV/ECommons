@@ -82,6 +82,10 @@ public static class ExcelWorldHelper
     {
         return Svc.Data.GetExcelSheet<World>().Where(x => x.IsPublic() && (region == null || x.GetRegion() == region.Value)).ToArray();
     }
+    public static World[] GetVisualPublicWorlds(Region? region = null)
+    {
+        return GetPublicWorlds(region);
+    }
 
     /// <summary>
     /// 
