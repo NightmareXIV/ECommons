@@ -29,7 +29,7 @@ public unsafe partial class AddonMaster
             {
                 var ret = new List<World>();
                 var stringArray = RaptureAtkModule.Instance()->AtkArrayDataHolder.StringArrays[1];
-                for(var i = 0; i < 16; i++)
+                for(var i = 0; i < 60; i++)
                 {
                     var str = stringArray->StringArray[i];
                     var worldName = MemoryHelper.ReadStringNullTerminated((nint)str.Value).Trim();

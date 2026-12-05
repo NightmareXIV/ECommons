@@ -12,6 +12,17 @@ namespace ECommons;
 
 public static unsafe partial class GenericHelpers
 {
+    public static int Count<T>(this IEnumerable<T> source, T value)
+    {
+        if(source == null) return 0;
+        int count = 0;
+        foreach(var item in source)
+        {
+            if(EqualityComparer<T>.Default.Equals(item, value)) count++;
+        }
+        return count;
+    }
+
     public static T FirstOrAdd<T>(this IList<T> list, Func<T> generator = null)
     {
         if(list.Count > 0)
