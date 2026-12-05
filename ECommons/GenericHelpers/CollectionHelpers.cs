@@ -23,6 +23,35 @@ public static unsafe partial class GenericHelpers
         return count;
     }
 
+    /// <summary>
+    /// Returns true if both collections contain the same items with the same number of occurrences, regardless of order.
+    /// </summary>
+    public static bool UnorderedEquals<T>(this ICollection<T>? first, ICollection<T>? second, IEqualityComparer<T>? comparer = null)
+    {
+        if(ReferenceEquals(first, second)) return true;
+        if(first is null || second is null) return false;
+        if(first.Count != second.Count) return false;
+        comparer ??= EqualityComparer<T>.Default;
+        var counts = new Dictionary<T, int>(comparer);
+        int nullCount = 0;
+        foreach(var item in first)
+        {
+            if(item is null) { nullCount++; continue; }
+            counts[item] = counts.TryGetValue(item, out var c) ? c + 1 : 1;
+        }
+        foreach(var item in second)
+        {
+            if(item is null)
+            {
+                if(--nullCount < 0) return false;
+                continue;
+            }
+            if(!counts.TryGetValue(item, out var c) || c == 0) return false;
+            counts[item] = c - 1;
+        }
+        return true;
+    }
+
     public static T FirstOrAdd<T>(this IList<T> list, Func<T> generator = null)
     {
         if(list.Count > 0)
@@ -426,6 +455,31 @@ public static unsafe partial class GenericHelpers
             result = default;
             return false;
         }
+    }
+
+    /// <summary>
+    /// Treats list as a queue, removing and returning element at index 0.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="List"></param>
+    /// <param name="result"></param>
+    /// <returns></returns>
+    public static bool TryDequeue<T>(this IList<T> List, Predicate<T> predicate, out T result)
+    {
+        if(List.Count > 0)
+        {
+            for(int i = 0; i < List.Count; i++)
+            {
+                if(predicate(List[i]))
+                {
+                    result = List[i];
+                    List.RemoveAt(i);
+                    return true;
+                }
+            }
+        }
+        result = default;
+        return false;
     }
 
     /// <summary>

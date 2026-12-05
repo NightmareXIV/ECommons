@@ -46,7 +46,8 @@ public static class ExcelItemHelper
     {
         var cache = includeID ? ItemNameWithIdCache : ItemNameCache;
         if(cache.TryGetValue(id, out var ret)) return ret;
-        var data = Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(id);
+        var hqFlag = id > 1_000_000;
+        var data = Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(id % 1_000_000);
         if(data == null) return $"#{id}";
         return GetName(data, includeID);
     }
