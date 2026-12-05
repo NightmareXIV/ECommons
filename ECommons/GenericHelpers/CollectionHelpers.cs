@@ -174,6 +174,27 @@ public static unsafe partial class GenericHelpers
         return true;
     }
 
+    /// <summary>
+    /// Adds an item to collection if it doesn't exist yet.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="collection"></param>
+    /// <param name="value"></param>
+    /// <returns>Whether the item was successfully added</returns>
+    public static int AddIfNotExist<T>(this ICollection<T> collection, IEnumerable<T> values)
+    {
+        int ret = 0;
+        foreach(var value in values)
+        {
+            if(!collection.Contains(value))
+            {
+                collection.Add(value);
+                ret++;
+            }
+        }
+        return ret;
+    }
+
 
     /// <inheritdoc cref="IsNullOrEmpty{T}(IEnumerable{T})"/>
     [OverloadResolutionPriority(1)]
