@@ -6,6 +6,7 @@ using FFXIVClientStructs.FFXIV.Client.System.String;
 using Lumina.Text.ReadOnly;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -191,7 +192,7 @@ public static unsafe partial class GenericHelpers
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     [OverloadResolutionPriority(1)]
-    public static bool IsNullOrEmpty(this string? s) => string.IsNullOrEmpty(s);
+    public static bool IsNullOrEmpty([NotNullWhen(false)] this string? s) => string.IsNullOrEmpty(s);
 
     /// <summary>
     /// Returns <paramref name="s"/> when <paramref name="b"/> is <see langword="true"/>, <see langword="null"/> otherwise

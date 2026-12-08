@@ -54,7 +54,7 @@ public static unsafe class Player
 
     /// <remarks>Unsynced level</remarks>
     public static int Level => Object?.Level ?? 0;
-    public static Number MaxLevel => PlayerState.Instance()->MaxLevel;
+    public static int MaxLevel => PlayerState.Instance()->MaxLevel;
     public static bool IsLevelSynced => PlayerState.Instance()->IsLevelSynced;
     public static int SyncedLevel => PlayerState.Instance()->SyncedLevel;
     /// <remarks>Unsynced level</remarks>

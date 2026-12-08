@@ -26,6 +26,16 @@ public static class ExcelItemHelper
     /// <returns></returns>
     public static Item? Get(uint rowId) => Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(rowId);
 
+    extension(InventoryItem value)
+    {
+        public Item? Data => Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(value.ItemId);
+    }
+
+    public static bool IsEquippableBy(this Item item, Job job, int? level = null)
+    {
+        return item.EquipSlotCategory.RowId != 0 && (item.ClassJobCategory.ValueNullable?.IsJobInCategory(job) ?? false) && (level == null || item.LevelEquip <= level.Value);
+    }
+
     /// <summary>
     /// Gets item name. If name or item is missing, prints item's ID. Item names are stripped off non-text payloads. Results are cached.
     /// </summary>
@@ -36,7 +46,8 @@ public static class ExcelItemHelper
     {
         var cache = includeID ? ItemNameWithIdCache : ItemNameCache;
         if(cache.TryGetValue(id, out var ret)) return ret;
-        var data = Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(id);
+        var hqFlag = id > 1_000_000;
+        var data = Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(id % 1_000_000);
         if(data == null) return $"#{id}";
         return GetName(data, includeID);
     }
