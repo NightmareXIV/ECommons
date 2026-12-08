@@ -6,6 +6,31 @@ using System.Linq;
 namespace ECommons.ImGuiMethods;
 public static unsafe partial class ImGuiEx
 {
+    public static void TableNextRow(uint rowBg)
+    {
+        ImGui.TableNextRow();
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg0, rowBg);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg1, rowBg);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg, rowBg);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.None, rowBg);
+    }
+    public static void TableNextRow(ImGuiTableRowFlags flags, uint rowBg)
+    {
+        ImGui.TableNextRow(flags);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg0, rowBg);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg1, rowBg);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg, rowBg);
+        ImGui.TableSetBgColor(ImGuiTableBgTarget.None, rowBg);
+    }
+    public static void TableNextRow()
+    {
+        ImGui.TableNextRow();
+    }
+    public static void TableNextRow(ImGuiTableRowFlags flags)
+    {
+        ImGui.TableNextRow(flags);
+    }
+
     private static int a;
     public static void EzTable(IEnumerable<EzTableEntry> entries) => EzTable(null, null, entries, true);
     public static void EzTable(string? id, IEnumerable<EzTableEntry> entries) => EzTable(id, null, entries, true);
