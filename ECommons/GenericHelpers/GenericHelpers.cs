@@ -27,6 +27,7 @@ using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text;
 #nullable disable
 
 namespace ECommons;
@@ -36,7 +37,62 @@ public static unsafe partial class GenericHelpers
     private static string UidPrefix = $"{Random.Shared.Next(0, 0xFFFF):X4}";
     private static ulong UidCnt = 0;
     public static string GetTemporaryId() => $"{UidPrefix}{UidCnt++:X}";
-    
+
+    public static bool ContainsByText(this string haystack, string needle, bool ignoreCase = true)
+    {
+        ArgumentNullException.ThrowIfNull(haystack);
+        ArgumentNullException.ThrowIfNull(needle);
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        return KeepLettersAndDigits(haystack).Contains(KeepLettersAndDigits(needle), comparison);
+    }
+
+    /// <summary>
+    /// Removes all symbols that are not digit or letter then compares remaning strings.
+    /// </summary>
+    /// <param name="haystack"></param>
+    /// <param name="needle"></param>
+    /// <param name="ignoreCase"></param>
+    /// <returns></returns>
+    public static bool EqualsByText(this string haystack, string needle, bool ignoreCase = true)
+    {
+        if(haystack == null || needle == null)
+        {
+            return haystack == needle;
+        }
+
+        var comparison = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        return string.Equals(KeepLettersAndDigits(haystack), KeepLettersAndDigits(needle), comparison);
+    }
+
+    /// <summary>
+    /// Removes everything that is not letter or digit out of string. 
+    /// </summary>
+    /// <param name="text"></param>
+    /// <returns></returns>
+    public static string KeepLettersAndDigits(string text)
+    {
+        try
+        {
+            text = text.Normalize();
+        }
+        catch(ArgumentException)
+        {
+            var validText = Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(text));
+            text = validText.Replace('\uFFFE', '\uFFFD').Normalize();
+        }
+
+        var filtered = new StringBuilder(text.Length);
+        Span<char> buffer = stackalloc char[2];
+        foreach(var x in text.EnumerateRunes())
+        {
+            if(Rune.IsLetterOrDigit(x))
+            {
+                filtered.Append(buffer[..x.EncodeToUtf16(buffer)]);
+            }
+        }
+        return filtered.ToString();
+    }
+
     public static T Run<T>(Func<T> func)
     {
         return func();
