@@ -10,6 +10,7 @@ using ECommons.ChatMethods;
 using ECommons.Configuration;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
+using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using ECommons.Interop;
 using ECommons.Logging;
@@ -37,6 +38,18 @@ public static unsafe partial class GenericHelpers
     private static string UidPrefix = $"{Random.Shared.Next(0, 0xFFFF):X4}";
     private static ulong UidCnt = 0;
     public static string GetTemporaryId() => $"{UidPrefix}{UidCnt++:X}";
+
+    public static bool IsNextToMarketboard(out IGameObject marketBoard)
+    {
+        if(!Player.Available)
+        {
+            marketBoard = null;
+            return false;
+        }
+        var mbList = Ref<uint[]>.Get("ECommons.MarketBoards", () => [.. EObj.Values.Where(o => o.Data.RowId == 720935u).Select(o => o.RowId)]);
+        marketBoard = Svc.Objects.FirstOrDefault(x => x.IsTargetable && mbList.Contains(x.DataId) && Player.DistanceTo(x) <= 4.59f);
+        return marketBoard != null;
+    }
 
     public static bool ContainsByText(this string haystack, string needle, bool ignoreCase = true)
     {

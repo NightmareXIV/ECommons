@@ -92,6 +92,31 @@ public static unsafe class NeoTasks
         }, $"InteractWithObject({getObjectFunc()}, {checkLos})", configuration);
     }
 
+    public static TaskManagerTask TargetObject(Func<IGameObject?> getObjectFunc, TaskManagerConfiguration? configuration = null)
+    {
+        return new(() =>
+        {
+            var obj = getObjectFunc();
+            if(obj == null) return false;
+            if(obj.IsTargetable && !Player.IsAnimationLocked && Player.Interactable)
+            {
+                if(obj.IsTarget())
+                {
+                    return true;
+                }
+                else
+                {
+                    if(EzThrottler.Throttle("TaskFunction.SetTarget", 200))
+                    {
+                        Svc.Targets.Target = obj;
+                        return false;
+                    }
+                }
+            }
+            return false;
+        }, $"TargetObject({getObjectFunc()})", configuration);
+    }
+
     public static TaskManagerTask WaitForScreenAndPlayer(TaskManagerConfiguration? configuration = null)
     {
         return new(() => Player.Interactable && !Player.IsAnimationLocked && GenericHelpers.IsScreenReady(), "Wait for screen fadeout complete", new TaskManagerConfiguration(timeLimitMS: (int)TimeSpan.FromMinutes(10).TotalMilliseconds).With(configuration));
