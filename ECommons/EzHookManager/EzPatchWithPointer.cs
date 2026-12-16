@@ -48,7 +48,7 @@ public unsafe class EzPatchWithPointer<T> : EzPatch, IDisposable where T : unman
         }
         if(write && !Silent)
         {
-            PluginLog.Verbose($"Writing PointerValue at 0x{(nuint)PointerRaw:X}, address permissions: {info}");
+            PluginLog.Trace($"Writing PointerValue at 0x{(nuint)PointerRaw:X}, address permissions: {info}");
         }
         var allowed = write ? info.IsWritable : info.IsReadable;
         if(allowed && !info.HasGuard)
