@@ -82,7 +82,7 @@ public static unsafe partial class GenericHelpers
     /// </summary>
     /// <param name="text"></param>
     /// <returns></returns>
-    public static string KeepLettersAndDigits(string text)
+    public static string KeepLettersAndDigits(this string text)
     {
         try
         {
