@@ -32,7 +32,8 @@ public static class ExcelWorldHelper
                 var internalName = w.InternalName.ToString();
                 return internalName.StartsWith("Kr") && !internalName.Equals("KrOmega");
             }
-            if(w.RowId > 1000 && w.UserType.Equals(101)) return true;
+            // RowId 1200 (Amaurot / 亚马乌罗提) is an unused reserved CN world row that was never opened
+            if(w.RowId > 1000 && w.RowId != 1200 && w.UserType.Equals(101)) return true;
             //.EqualsAny<uint>(1180, 1183, 1186, 1192, 1200, 1201)
 #pragma warning restore RS0030
         }
