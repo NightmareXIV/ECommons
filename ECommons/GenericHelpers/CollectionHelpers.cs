@@ -12,6 +12,19 @@ namespace ECommons;
 
 public static unsafe partial class GenericHelpers
 {
+    public static bool AddOrUpdate<Key, Value>(this IDictionary<Key, Value> dictionary, Key key, Value value)
+    {
+        if(dictionary.TryGetValue(key, out var v))
+        {
+            if(EqualityComparer<Value>.Default.Equals(value, v))
+            {
+                return false;
+            }
+        }
+        dictionary[key] = value;
+        return true;
+    }
+
     public static int Count<T>(this IEnumerable<T> source, T value)
     {
         if(source == null) return 0;
